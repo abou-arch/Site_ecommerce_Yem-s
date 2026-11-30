@@ -81,3 +81,7 @@ venv/
 __pycache__/
 *.pyc
 *.tmp
+
+# Maquettes et briefs deposes depuis Cowork : une maquette index.html
+# y serait sinon publiee sous /livrables/.
+livrables/
