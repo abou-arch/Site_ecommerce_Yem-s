@@ -1069,10 +1069,14 @@ class Builder:
         if related:
             # « La même construction » n'est vrai que de l'atelier : les pièces
             # de la sélection viennent de fabricants différents.
-            titre, lien = (
-                ("Les autres formes", "Toute la collection")
-                if atelier else
-                ("Les autres modèles", "Toute la sélection"))
+            # L'entretien (crème, embauchoirs) a son propre rayon : son lien
+            # ne mène pas à « la sélection » de souliers.
+            if atelier:
+                titre, lien = "Les autres formes", "Toute la collection"
+            elif product.get("category") == "entretien":
+                titre, lien = "Pour l'entretien", "Tout le rayon Entretien"
+            else:
+                titre, lien = "Les autres modèles", "Toute la sélection"
             related_block = f"""
 <section class="section section--light product-suite">
   <div class="container">
@@ -1101,7 +1105,9 @@ class Builder:
         if product.get("bespoke_only"):
             commande_wa = ""
         else:
-            message = quote("Bonjour, je souhaite commander le %s." % product["name"])
+            # Pas d'article devant le nom : « le Crème nourrissante » ou « le
+            # Ceinture Sellier » ne se lisent pas. Même phrase dans main.js.
+            message = quote("Bonjour, je souhaite commander : %s." % product["name"])
             # main.js réécrit ce lien quand le client choisit sa pointure et sa
             # couleur (data-wa-nom, data-wa-base) : le message arrive complet.
             commande_wa = f"""        <a class="btn btn--ghost btn--full lien--wa" href="https://wa.me/{self.site['whatsapp']}?text={message}"
@@ -1110,6 +1116,24 @@ class Builder:
           <svg aria-hidden="true"><use href="#i-whatsapp"></use></svg>
           Commander sur WhatsApp
         </a>"""
+
+        # Payer et recevoir : l'essai, la paire numérotée et l'échange de
+        # pointure ne valent que pour les souliers. La crème et les
+        # embauchoirs reçoivent les termes des CGV qui les concernent
+        # (articles 9 et 10 : sept jours, pièce rendue dans son état
+        # d'origine ; un an sur la sélection pour un défaut de fabrication).
+        if product.get("category") == "entretien":
+            essai = ""
+            garantie_fiche = (
+                "          <li><strong>Échange ou remboursement sous 7 jours</strong> "
+                "après réception, sur une pièce rendue dans son état d'origine.</li>\n"
+                "          <li><strong>Échange un an</strong> pour un défaut de fabrication.</li>")
+        else:
+            essai = ("          <li><strong>Essai à la livraison.</strong> Vous essayez "
+                     "la paire au moment où on vous la livre.</li>")
+            garantie_fiche = "          <li><strong>%s.</strong> %s</li>" % (
+                escape(ligne.get("garantie", "")),
+                "Carte numérotée." if atelier else "Paire numérotée à la réception.")
 
         content = f"""{breadcrumb([("Accueil", base + "index.html"),
                                   (cat["name"], base + cat["slug"] + ".html"),
@@ -1150,10 +1174,10 @@ class Builder:
         <h2 class="recevoir-fiche__titre">Payer et recevoir</h2>
         <ul>
           <li><strong>À la livraison ou par Mobile Money.</strong> En espèces, ou par MTN MoMo, Moov ou Wave, convenu avec l'atelier.</li>
-          <li><strong>Essai à la livraison.</strong> Vous essayez la paire au moment où on vous la livre.</li>
+{essai}
           <li><strong>Confirmation sur WhatsApp.</strong> L'atelier confirme la commande et ses frais avant tout règlement.</li>
           <li><strong>Expédiée sous 72&nbsp;h</strong>, puis livrée en 48&nbsp;h à Cotonou et à Abidjan, sous 5 jours ailleurs au Bénin et en Côte d'Ivoire (jours ouvrés).</li>
-          <li><strong>{escape(ligne.get('garantie', ''))}.</strong> {"Carte numérotée." if atelier else "Paire numérotée à la réception."}</li>
+{garantie_fiche}
         </ul>
       </div>
 {lien_atelier}

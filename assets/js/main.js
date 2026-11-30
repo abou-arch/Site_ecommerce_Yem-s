@@ -235,7 +235,7 @@
   const lienWa = $('[data-wa-nom]');
   const majWa = () => {
     if (!lienWa) return;
-    let texte = 'Bonjour, je souhaite commander le ' + lienWa.dataset.waNom + '.';
+    let texte = 'Bonjour, je souhaite commander : ' + lienWa.dataset.waNom + '.';
     const pointure = getSize && getSize();
     const couleur = getColor && getColor();
     if (pointure) texte += ' Pointure : ' + pointure + '.';
