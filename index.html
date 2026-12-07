@@ -52,15 +52,15 @@ document.documentElement.classList.add('js');
         href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Marcellus&family=Prata&display=swap">
 </noscript>
 
-<link rel="stylesheet" href="assets/css/base.css?v=fafb280c">
+<link rel="stylesheet" href="assets/css/base.css?v=741475fc">
 <link rel="stylesheet" href="assets/css/components.css?v=e78d009b">
 <link rel="stylesheet" href="assets/css/home.css?v=172ffaa2">
 <link rel="stylesheet" href="assets/css/shop.css?v=11ee56dc">
 <link rel="stylesheet" href="assets/css/motion.css?v=60901b15">
 <!-- La refonte : jetons et composants partagés de la maison. Après les
      feuilles historiques, avant celles propres à une page. -->
-<link rel="stylesheet" href="assets/css/maison.css?v=57538a2b">
-<link rel="stylesheet" href="assets/css/accueil.css?v=fa31f197">
+<link rel="stylesheet" href="assets/css/maison.css?v=c9b78e29">
+<link rel="stylesheet" href="assets/css/accueil.css?v=30e75f59">
 
 <!-- Favicone : exactement le monogramme du site, sans adaptation. Le nouveau
      dessin n'a plus de perforations à boucher, il tient donc tel quel à 16 px.
@@ -219,22 +219,12 @@ document.documentElement.classList.add('js');
 <!-- L'OUVERTURE
      L'image est un <img> en fetchpriority="high" : c'est elle le Largest
      Contentful Paint, elle part avant les scripts et n'est jamais animée.
-     Deux cadrages : la prise de vue verticale sur téléphone, le paysage
-     au-delà ; sur grand écran la bande montre le bas de la silhouette, les
+     Un seul cadrage, le paysage, sur téléphone comme sur ordinateur (le
+     propriétaire préfère la bande de l'ordinateur au portrait vertical) ; sur grand écran la bande montre le bas de la silhouette, les
      souliers dans la lumière. width et height réservent la place. -->
 <section class="ouverture" aria-labelledby="ouverture-titre">
   <div class="ouverture__image">
     <picture>
-      <source type="image/webp" media="(max-width: 619px)"
-              sizes="100vw"
-              srcset="assets/img/hero-accueil-portrait-480.webp 480w,
-                      assets/img/hero-accueil-portrait-720.webp 720w,
-                      assets/img/hero-accueil-portrait.webp 1145w">
-      <source media="(max-width: 619px)"
-              sizes="100vw"
-              srcset="assets/img/hero-accueil-portrait-480.jpg 480w,
-                      assets/img/hero-accueil-portrait-720.jpg 720w,
-                      assets/img/hero-accueil-portrait.jpg 1145w">
       <source type="image/webp"
               sizes="100vw"
               srcset="assets/img/hero-accueil-800.webp 800w,

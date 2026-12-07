@@ -17,22 +17,12 @@
 <!-- L'OUVERTURE
      L'image est un <img> en fetchpriority="high" : c'est elle le Largest
      Contentful Paint, elle part avant les scripts et n'est jamais animée.
-     Deux cadrages : la prise de vue verticale sur téléphone, le paysage
-     au-delà ; sur grand écran la bande montre le bas de la silhouette, les
+     Un seul cadrage, le paysage, sur téléphone comme sur ordinateur (le
+     propriétaire préfère la bande de l'ordinateur au portrait vertical) ; sur grand écran la bande montre le bas de la silhouette, les
      souliers dans la lumière. width et height réservent la place. -->
 <section class="ouverture" aria-labelledby="ouverture-titre">
   <div class="ouverture__image">
     <picture>
-      <source type="image/webp" media="(max-width: 619px)"
-              sizes="100vw"
-              srcset="{{base}}assets/img/hero-accueil-portrait-480.webp 480w,
-                      {{base}}assets/img/hero-accueil-portrait-720.webp 720w,
-                      {{base}}assets/img/hero-accueil-portrait.webp 1145w">
-      <source media="(max-width: 619px)"
-              sizes="100vw"
-              srcset="{{base}}assets/img/hero-accueil-portrait-480.jpg 480w,
-                      {{base}}assets/img/hero-accueil-portrait-720.jpg 720w,
-                      {{base}}assets/img/hero-accueil-portrait.jpg 1145w">
       <source type="image/webp"
               sizes="100vw"
               srcset="{{base}}assets/img/hero-accueil-800.webp 800w,
